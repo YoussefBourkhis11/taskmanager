@@ -1,10 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Task } from "./task/task";
+import { CurrencyPipe, DatePipe, DecimalPipe, LowerCasePipe, PercentPipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
+import { TaskService } from './task-service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Task],
+  imports: [Task,UpperCasePipe,LowerCasePipe,TitleCasePipe,DatePipe,CurrencyPipe,DecimalPipe,PercentPipe],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -12,19 +14,25 @@ import { Task } from "./task/task";
 export class App {
   protected readonly title = signal('todolist');
 
-  i : number=0;
-  tasks = [
-    {id:'1' , title:"learn angular" , done:false},
-    {id:'2' , title:"build toDoList App" , done:false},
-    {id:'3' , title:"celebrate!" , done:true}
-  ];
+  today= new Date();
 
-  addtask(){
-    this.tasks.push({id:'4' , title:"new task" , done:false});
+  price=1234.56;
+  percentage=0.259;
+
+  i : number=0;
+
+  tasks: any[] = [];
+constructor(private taskService: TaskService) {}
+ngOnInit() {
+this.tasks = this.taskService.getTasks();
 }
 
-removeTask(idx:number){
-  this.tasks.splice(idx,1)
+addtask(){
+    this.taskService.addnewTask("new task service");
+}
+
+  removeTask(idx:number){
+  this.taskService.removeTask(idx);
 }
 
 }

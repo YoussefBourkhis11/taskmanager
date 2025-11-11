@@ -16,9 +16,6 @@
             "outputPath": "dist/angular-cicd",
             "index": "src/index.html",
             "browser": "src/main.ts",
-            "polyfills": [
-              "zone.js"
-            ],
             "tsConfig": "tsconfig.app.json",
             "assets": [
               {
@@ -72,6 +69,10 @@
         "test": {
           "builder": "@angular/build:karma",
           "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
             "tsConfig": "tsconfig.spec.json",
             "assets": [
               {
@@ -88,6 +89,6 @@
     }
   },
   "cli": {
-    "analytics": "ccaca406-36d0-42ca-887a-7036661093fb"
+    "analytics": "ef5d2b2b-e94d-4da2-af68-8171de857f7d"
   }
 }
